@@ -83,3 +83,4 @@ html[data-modo=cliente] #secFonte label.mini,html[data-modo=cliente] #secCores d
 header .marca{display:flex;align-items:center;gap:8px}.logoMarca{width:40px;height:40px;border-radius:50%;flex:none}
 html[data-modo=cliente] header .marca.soCliente{display:flex}html[data-modo=cliente] .logoMarca{width:52px;height:52px}
 html[data-modo=cliente] .linha>span{min-width:110px}
+.avisoPagamento{background:#eef4ff;border:1.5px solid #9cc0ef;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.4;color:#14213d;font-weight:600;margin:8px 0}

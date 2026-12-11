@@ -4,11 +4,11 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import Module from '../vendor/manifold.js';
 import * as opentype from '../vendor/opentype.mjs';
-import { runModel, folgas } from './build.js';
-import { build3MF, buildSTL, partesParaExportar } from './export.js';
-import { cilindroLimpeza } from './geom.js';
-import { vetorizarFicheiro } from './vetorizar.js';
-import { carregarPrecos, gravarPrecos, calcular, completar, euro, numero } from './precos.js';
+import { runModel, folgas } from './build.js?v=1.3.1';
+import { build3MF, buildSTL, partesParaExportar } from './export.js?v=1.3.1';
+import { cilindroLimpeza } from './geom.js?v=1.3.1';
+import { vetorizarFicheiro } from './vetorizar.js?v=1.3.1';
+import { carregarPrecos, gravarPrecos, calcular, completar, euro, numero } from './precos.js?v=1.3.1';
 
 const $ = (id) => document.getElementById(id);
 const LS = 'pc3d.estado.v1';
@@ -834,7 +834,7 @@ async function enviarPedido(ev) {
     const j = await resp.json().catch(() => ({}));
     if (!resp.ok || !(j.success === true || j.success === 'true')) throw new Error(j.message || ('erro ' + resp.status));
     $('encForm').hidden = true; $('encFeito').hidden = false;
-    $('encFeitoTexto').textContent = `Obrigado, ${nome.split(' ')[0]}! Recebemos o teu pedido e vamos entrar em contacto contigo em breve através do ${contacto} para confirmar os pormenores e o pagamento.`;
+    $('encFeitoTexto').textContent = `Obrigado, ${nome.split(' ')[0]}! Recebemos o teu pedido e vamos entrar em contacto contigo em breve através do ${contacto} para confirmar a encomenda e combinar o pagamento.`;
   } catch (e) {
     console.error(e);
     encEstado('Não foi possível enviar o pedido agora (verifica a ligação à internet e tenta de novo). Se continuar a falhar, copia o resumo e envia-nos por mensagem na página de Facebook da Nelson 3D.', 'mau');
